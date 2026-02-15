@@ -9,7 +9,13 @@ function App() {
 
   async function greet() {
     // Learn more about Tauri commands at https://tauri.app/develop/calling-rust/
-    setGreetMsg(await invoke('greet', { name }));
+    const message = await invoke('my_custom_command');
+    const greetMsg = await invoke('greet', { name });
+    setGreetMsg(message + ' ' + greetMsg);
+  }
+
+  async function launchServer() {
+    invoke('launch_server');
   }
 
   return (
@@ -42,6 +48,16 @@ function App() {
           placeholder="Enter a name..."
         />
         <button type="submit">Greet</button>
+      </form>
+
+      <form
+        className="row"
+        onSubmit={(e) => {
+          e.preventDefault();
+          launchServer();
+        }}
+      >
+        <button type="submit">launchServer</button>
       </form>
       <p>{greetMsg}</p>
     </main>

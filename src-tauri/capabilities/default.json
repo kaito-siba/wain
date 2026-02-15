@@ -2,12 +2,37 @@
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "default",
   "description": "Capability for the main window",
-  "windows": [
-    "main"
-  ],
+  "windows": ["main"],
   "permissions": [
     "core:default",
     "opener:default",
-    "shell:default"
+    {
+      "identifier": "shell:allow-spawn",
+      "allow": [
+        {
+          "name": "codex-app-server",
+          "cmd": "codex",
+          "args": ["app-server"],
+          "sidecar": false
+        }
+      ]
+    },
+    {
+      "identifier": "shell:allow-stdin-write",
+      "allow": [
+        {
+          "name": "codex-app-server"
+        }
+      ]
+    },
+    {
+      "identifier": "shell:allow-kill",
+      "allow": [
+        {
+          "name": "codex-app-server"
+        }
+      ]
+    }
   ]
 }
+
